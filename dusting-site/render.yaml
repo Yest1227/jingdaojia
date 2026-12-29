@@ -1,0 +1,17 @@
+# ============================================================
+# Render 云端部署蓝图
+# Render 会读取本文件自动创建免费 Web Service：
+#   - runtime: node    直接跑 服务器入口.js
+#   - startCommand     启动命令（Render 会注入 PORT 环境变量）
+#   - ADMIN_TOKEN      后台管理口令，可在 Render 控制台修改
+# ============================================================
+services:
+  - type: web
+    name: jingdaojia
+    runtime: node
+    plan: free
+    buildCommand: echo "零依赖项目，无需构建"
+    startCommand: node 服务器入口.js
+    envVars:
+      - key: ADMIN_TOKEN
+        value: admin2024

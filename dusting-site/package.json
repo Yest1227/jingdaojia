@@ -1,0 +1,12 @@
+{
+  "name": "jingdaojia",
+  "version": "1.0.0",
+  "description": "净到家 - 家政清洁与维护服务（多页面 · 零依赖 Node 后端）",
+  "main": "服务器入口.js",
+  "scripts": {
+    "start": "node 服务器入口.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,52 @@
+﻿/* ============================================================
+ * 任务 C【C 组页面样式】css/group-c.css
+ * 职责：套餐对比表 / 博客详情正文 / 404 页
+ * ============================================================ */
+
+/* ---- 价格页横幅：与 B 组页横幅同一遮罩样式，价格主题照片 ---- */
+.page-hero-img-pricing{
+  background:linear-gradient(rgba(6,40,54,.75),rgba(6,40,54,.55)),
+    url('/images/pricing-hero.jpg') center/cover no-repeat,var(--primary-deep);
+}
+.page-hero-img-pricing::after{display:none}
+
+/* ---- 功能对比区：明亮办公照模糊底 ----
+   照片放伪元素上做 blur，不波及表格与标题；
+   伪元素四周外扩 30px 藏住模糊产生的边缘毛边 */
+.compare-bg{position:relative;overflow:hidden}
+.compare-bg::before{content:'';position:absolute;inset:-30px;z-index:0;
+  background:url('/images/pricing-compare.jpg') center/cover no-repeat;
+  filter:blur(7px)}
+.compare-bg>.container{position:relative;z-index:1}
+
+/* ---- 价格页：功能对比表 ---- */
+table.compare{width:100%;border-collapse:collapse;background:#fff;box-shadow:var(--shadow);border-radius:12px;overflow:hidden}
+.compare th,.compare td{padding:14px 16px;text-align:center;border-bottom:1px solid #edf4f7;font-size:.92rem}
+.compare th{background:var(--bg-alt);color:var(--primary-deep)}
+.compare td:first-child{text-align:left;font-weight:600}
+.compare .yes{color:#10b981}
+.compare .no{color:#cbd5e1}
+
+/* ---- 博客页横幅：与其他二级页同一遮罩样式，书架阅读主题照片 ---- */
+.page-hero-img-blog{
+  background:linear-gradient(rgba(6,40,54,.75),rgba(6,40,54,.55)),
+    url('/images/blog-hero.jpg') center/cover no-repeat,var(--primary-deep);
+}
+.page-hero-img-blog::after{display:none}
+
+/* ---- 博客详情页 ---- */
+.post-detail{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:40px}
+.post-detail h1{font-size:1.8rem;line-height:1.4;margin:10px 0 24px}
+.post-detail img{width:100%;border-radius:12px;margin-bottom:24px}
+.post-detail p{color:#475569;margin-bottom:16px;line-height:1.9}
+.post-detail .date{color:var(--primary);font-weight:600;font-size:.9rem}
+.post-detail a{color:var(--primary)}
+.detail-nav{display:flex;justify-content:space-between;margin-top:30px;padding-top:20px;border-top:1px dashed #e2edf2;font-weight:600}
+
+/* ---- 404 页 ---- */
+.notfound{text-align:center;padding:110px 20px}
+.notfound i{font-size:4rem;color:var(--primary);margin-bottom:20px;display:inline-block;animation:swing 2.4s ease-in-out infinite}
+.notfound h1{font-size:5rem;color:var(--primary-deep);line-height:1}
+.notfound p{color:var(--muted);margin:14px 0 28px}
+.btn-ghost-dark{background:transparent;border:1.5px solid var(--primary);color:var(--primary)}
+@keyframes swing{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(10deg)}}

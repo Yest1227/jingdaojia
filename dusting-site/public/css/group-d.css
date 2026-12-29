@@ -1,0 +1,48 @@
+﻿/* ============================================================
+ * 任务 D【D 组页面样式】css/group-d.css
+ * 职责：联系页横幅/微信横条 / FAQ 页 CTA / 报价页布局微调
+ * ============================================================ */
+
+/* ---- 联系页横幅：与其他二级页同一遮罩样式，座机电话主题照片 ---- */
+.page-hero-img-contact{
+  background:linear-gradient(rgba(6,40,54,.75),rgba(6,40,54,.55)),
+    url('/images/contact-hero.jpg') center/cover no-repeat,var(--primary-deep);
+}
+.page-hero-img-contact::after{display:none}
+/* 报价页横幅：同一遮罩样式，核算文件主题照片 */
+.page-hero-img-quote{
+  background:linear-gradient(rgba(6,40,54,.75),rgba(6,40,54,.55)),
+    url('/images/quote-hero.jpg') center/cover no-repeat,var(--primary-deep);
+}
+.page-hero-img-quote::after{display:none}
+
+/* ---- 联系页：底部微信二维码横条 ---- */
+.wechat-strip{display:flex;gap:32px;align-items:center;background:#fff;border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:34px;flex-wrap:wrap}
+.ws-qr{width:170px;border-radius:10px;border:1px solid #e2edf2;flex:none}
+.ws-text h3{margin-bottom:8px}
+.ws-text p{color:var(--muted)}
+.ws-text b{color:var(--primary)}
+
+/* ---- FAQ 页：底部咨询 CTA ---- */
+.faq-cta{text-align:center;margin-top:44px}
+.faq-cta p{color:var(--muted);margin-bottom:18px}
+
+/* ---- 表单通用（contact 与 quote 共用）---- */
+.quote-form{max-width:100%}
+.container-narrow .quote-form{box-shadow:var(--shadow)}
+
+/* ---------- 预估报价弹窗 ---------- */
+.quote-box{max-width:430px;padding:28px 26px;text-align:center}
+.quote-price{display:flex;align-items:baseline;justify-content:center;gap:4px;color:var(--primary);margin:16px 0 8px}
+.quote-price span{font-size:1.3rem;font-weight:700}
+.quote-price b{font-size:2.8rem;line-height:1}
+.qi-unit{font-size:.9rem;color:var(--muted)}
+.quote-lines{list-style:none;padding:0;margin:16px 0 10px;border-top:1px dashed #dbe4ec;text-align:left}
+.quote-lines li{display:flex;justify-content:space-between;padding:9px 4px;border-bottom:1px dashed #dbe4ec;font-size:.92rem}
+.quote-lines li span{color:var(--muted)}
+.qi-note{font-size:.82rem;color:var(--muted);margin-top:4px}
+.qi-actions{display:flex;gap:10px;margin-top:18px}
+.qi-actions .btn{flex:1;text-align:center}
+.qi-btn{background:var(--bg-alt);color:var(--text);border:1.5px solid #dbe4ec}
+.qi-btn:hover{background:#e5eef3}

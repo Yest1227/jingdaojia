@@ -1,0 +1,49 @@
+﻿/* ============================================================
+ * 任务 A-6【三套首页共用样式】css/home.css
+ * 职责：Hero 三种变体 + CTA 横幅；其余区块卡片样式在 common.css
+ * ============================================================ */
+
+/* ---------- 第一套：全屏背景 Hero（与原版一致） ---------- */
+#hero{min-height:620px;display:flex;align-items:center;background-size:cover;background-position:center;position:relative}
+#hero::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,40,54,.82),rgba(6,40,54,.35))}
+.hero-content{position:relative;z-index:2;color:#fff;max-width:620px}
+.hero-content h1{font-size:3rem;line-height:1.2;margin-bottom:18px}
+.hero-content p{opacity:.9;margin-bottom:30px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-ghost{background:transparent;border:1.5px solid rgba(255,255,255,.55);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12);border-color:#fff}
+
+/* ---------- 客户评价轮播卡片：淡彩底纹 ----------
+   极浅青色细点阵 + 角部一抹更浅的光晕，白卡上若隐若现不抢内容 */
+.t-slide{background-color:#fff;
+  background-image:radial-gradient(circle at 88% 12%,rgba(14,116,144,.06),transparent 42%),
+    radial-gradient(rgba(14,116,144,.08) 1.1px,transparent 1.1px);
+  background-size:auto,16px 16px}
+
+/* ---------- 第二套：左右分栏 Hero ---------- */
+.hero-v2{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;min-height:560px}
+.hero-v2-text{color:#fff}
+.hero-v2-text h1{font-size:2.7rem;line-height:1.25;margin-bottom:16px}
+.hero-v2-text p{opacity:.88;margin-bottom:26px}
+.hero-v2-img img{width:100%;border-radius:18px;box-shadow:0 24px 60px rgba(2,40,60,.35)}
+#hero:has(.hero-v2){background:linear-gradient(135deg,#0b3a4d,#0e7490)}
+
+/* ---------- 第三套：居中极简 Hero ---------- */
+.hero-v3{text-align:center;min-height:520px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px}
+.hero-v3 h1{font-size:2.8rem;color:var(--text)}
+.hero-v3 p{color:var(--muted);max-width:600px}
+#hero:has(.hero-v3){background:var(--bg-alt)}
+
+/* ---------- CTA 横幅（第三套专用） ---------- */
+.cta-band{background:linear-gradient(135deg,var(--primary-deep),var(--primary));color:#fff;text-align:center;padding:64px 20px}
+.cta-band h2{margin-bottom:20px}
+
+/* ---------- 响应式补充 ---------- */
+@media(max-width:992px){
+  .hero-v2{grid-template-columns:1fr;min-height:auto;padding:48px 0}
+  .hero-v2-text h1{font-size:2rem}
+}
+@media(max-width:640px){
+  .hero-content h1{font-size:2.1rem}
+  .hero-v3 h1{font-size:2rem}
+}

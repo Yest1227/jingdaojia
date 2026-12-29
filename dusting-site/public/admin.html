@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>净到家 · 后台管理</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <header id="navbar"><div class="container nav-in">
+    <a class="brand" href="/"><i class="fa-solid fa-broom"></i>净到家 · 后台管理</a>
+    <a href="/" style="margin-left:auto;color:var(--primary);font-weight:600"><i class="fas fa-arrow-left"></i> 返回网站</a>
+  </div></header>
+
+  <!-- 登录 -->
+  <div class="admin-login" id="loginBox">
+    <h2>请输入管理口令</h2>
+    <input id="tokenInput" type="password" placeholder="管理口令（默认 admin2024）">
+    <button class="btn btn-primary" id="loginBtn" style="width:100%">登 录</button>
+    <p class="admin-note" id="loginTip" style="margin-top:12px"></p>
+  </div>
+
+  <!-- 管理面板 -->
+  <div class="admin-wrap" id="adminBox" style="display:none">
+    <h1>预约与订阅管理</h1>
+    <p class="admin-note">数据保存在服务器 data/ 目录下的 JSON 文件中</p>
+    <div class="admin-tabs">
+      <button id="tabLeads" class="active"><i class="fas fa-calendar-check"></i> 客户预约</button>
+      <button id="tabSubs"><i class="fas fa-envelope-open"></i> 邮箱订阅</button>
+    </div>
+    <div id="tableBox"></div>
+  </div>
+
+  <div id="toast"></div>
+  <script>
+    const $ = (s,p=document)=>p.querySelector(s);
+    let token = sessionStorage.getItem('adminToken') || '';
+    let mode = 'leads';
+
+    async function apiGet(path){
+      const r = await fetch(path, { headers: { 'X-Admin-Token': token } });
+      return { status: r.status, data: await r.json() };
+    }
+    async function apiDel(path, id){
+      const r = await fetch(path + '?id=' + encodeURIComponent(id), { method:'DELETE', headers:{ 'X-Admin-Token': token } });
+      return r.json();
+    }
+
+    function toast(msg, err=false){
+      const t=$('#toast'); t.textContent=msg; t.classList.toggle('err',err); t.classList.add('show');
+      setTimeout(()=>t.classList.remove('show'),2600);
+    }
+
+    async function renderTable(){
+      const path = mode==='leads' ? '/api/admin/leads' : '/api/admin/subs';
+      const { status, data } = await apiGet(path);
+      if(status===401){ showLogin('口令已失效，请重新输入'); return; }
+      const list = data.list || [];
+      if(mode==='leads'){
+        $('#tableBox').innerHTML = !list.length ? '<p class="empty-tip">暂无预约记录</p>' : `
+          <table class="admin"><thead><tr>
+            <th>姓名</th><th>手机号</th><th>邮箱</th><th>服务</th><th>日期/时段</th><th>备注</th><th>时间</th><th></th>
+          </tr></thead><tbody>
+          ${list.map(l=>`<tr>
+            <td>${esc(l.name)}</td><td>${esc(l.phone)}</td>
+            <td>${l.email?`<a href="mailto:${esc(l.email)}">${esc(l.email)}</a>`:'-'}</td>
+            <td>${esc(l.service||'-')}</td>
+            <td>${esc(l.date||'-')} ${esc(l.time||'')}</td>
+            <td>${esc(l.message||'-')}</td>
+            <td>${(l.at||'').slice(0,16).replace('T',' ')}</td>
+            <td><a class="del" href="tel:${esc(l.phone)}"><i class="fas fa-phone"></i></a>
+                <button class="del" data-id="${l.id}">删除</button></td>
+          </tr>`).join('')}</tbody></table>`;
+        $$('#tableBox .del[data-id]').forEach(b=>b.addEventListener('click', async ()=>{
+          if(!confirm('确认删除这条预约？')) return;
+          await apiDel('/api/admin/leads', b.dataset.id);
+          toast('已删除'); renderTable();
+        }));
+      } else {
+        $('#tableBox').innerHTML = !list.length ? '<p class="empty-tip">暂无订阅记录</p>' : `
+          <table class="admin"><thead><tr><th>邮箱</th><th>订阅时间</th><th></th></tr></thead><tbody>
+          ${list.map(s=>`<tr>
+            <td><a href="mailto:${esc(s.email)}">${esc(s.email)}</a></td>
+            <td>${(s.at||'').slice(0,16).replace('T',' ')}</td>
+            <td><button class="del" data-id="${s.id}">删除</button></td>
+          </tr>`).join('')}</tbody></table>`;
+        $$('#tableBox .del[data-id]').forEach(b=>b.addEventListener('click', async ()=>{
+          if(!confirm('确认删除该订阅？')) return;
+          await apiDel('/api/admin/subs', b.dataset.id);
+          toast('已删除'); renderTable();
+        }));
+      }
+    }
+
+    function esc(s){ return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function showPanel(){ $('#loginBox').style.display='none'; $('#adminBox').style.display='block'; renderTable(); }
+    function showLogin(tip){ $('#loginBox').style.display='block'; $('#adminBox').style.display='none'; $('#loginTip').textContent=tip||''; }
+
+    $('#loginBtn').addEventListener('click', async ()=>{
+      token = $('#tokenInput').value.trim();
+      const r = await fetch('/api/admin/leads',{headers:{'X-Admin-Token':token}});
+      if(r.status===401){ showLogin('口令错误，请重试'); return; }
+      sessionStorage.setItem('adminToken', token);
+      showPanel();
+    });
+    $('#tokenInput').addEventListener('keydown', e=>{ if(e.key==='Enter') $('#loginBtn').click(); });
+
+    $('#tabLeads').addEventListener('click', ()=>{ mode='leads'; $('#tabLeads').classList.add('active'); $('#tabSubs').classList.remove('active'); renderTable(); });
+    $('#tabSubs').addEventListener('click', ()=>{ mode='subs'; $('#tabSubs').classList.add('active'); $('#tabLeads').classList.remove('active'); renderTable(); });
+
+    (async ()=>{
+      if(token){ const r = await fetch('/api/admin/leads',{headers:{'X-Admin-Token':token}});
+        if(r.ok){ showPanel(); return; } }
+      showLogin();
+    })();
+  </script>
+</body>
+</html>

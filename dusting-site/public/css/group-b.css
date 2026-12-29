@@ -1,0 +1,81 @@
+﻿/* ============================================================
+ * 任务 B【B 组页面样式】css/group-b.css
+ * 职责：价值观卡 / 时间线 / 服务流程卡 / 案例卡微调
+ * ============================================================ */
+
+/* ---- 关于页：背景图（任务 B-1 细节） ---- */
+/* 顶部横幅：清洁实景照片 + 深色渐变遮罩，保证白色标题可读 */
+.page-hero-img{
+  background:linear-gradient(rgba(6,40,54,.75),rgba(6,40,54,.55)),
+    url('/images/about-hero.jpg') center/cover no-repeat,var(--primary-deep);
+}
+.page-hero-img::after{display:none}          /* 照片背景已够丰富，去掉右上角装饰圆 */
+/* 服务页横幅：与 about 页横幅同一遮罩样式，换服务主题照片 */
+.page-hero-img-svc{
+  background:linear-gradient(rgba(6,40,54,.75),rgba(6,40,54,.55)),
+    url('/images/services-hero.jpg') center/cover no-repeat,var(--primary-deep);
+}
+.page-hero-img-svc::after{display:none}
+/* 团队页横幅 / 案例页横幅：同一遮罩样式，各配主题照片 */
+.page-hero-img-team{
+  background:linear-gradient(rgba(6,40,54,.75),rgba(6,40,54,.55)),
+    url('/images/team-hero.jpg') center/cover no-repeat,var(--primary-deep);
+}
+.page-hero-img-team::after{display:none}
+.page-hero-img-cases{
+  background:linear-gradient(rgba(6,40,54,.75),rgba(6,40,54,.55)),
+    url('/images/cases-hero.jpg') center/cover no-repeat,var(--primary-deep);
+}
+.page-hero-img-cases::after{display:none}
+/* 价值观区：暮色住宅照片 + 白色柔光罩（朦胧柔和版） */
+.values-bg{
+  background:linear-gradient(rgba(255,255,255,.87),rgba(255,255,255,.87)),
+    url('/images/values-bg.jpg') center/cover no-repeat;
+}
+/* 发展历程区：明亮客厅照片 + 白色柔光罩 */
+.history-bg{
+  background:linear-gradient(rgba(255,255,255,.88),rgba(255,255,255,.88)),
+    url('/images/history-bg.jpg') center/cover no-repeat;
+}
+
+/* ---- 关于页：价值观卡片 ---- */
+.value-card{background:#fff;border-radius:var(--radius);padding:34px 28px;box-shadow:var(--shadow);text-align:center;transition:.3s}
+/* 三张卡各自的主题配图（原图直出，不叠加柔光罩），
+   标题/描述加白色光晕，保证在深浅不一的照片上都能读清 */
+.value-safe{background:url('/images/value-safe.jpg') center/cover no-repeat}
+.value-care{background:url('/images/value-care.jpg') center/cover no-repeat}
+.value-price{background:url('/images/value-price.jpg') center/cover no-repeat}
+.value-card h4,.value-card p{text-shadow:0 1px 8px rgba(255,255,255,.95),0 0 3px rgba(255,255,255,.85)}
+.value-card:hover{transform:translateY(-6px)}
+.value-card i{width:60px;height:60px;border-radius:16px;background:var(--bg-alt);color:var(--primary);
+  display:inline-flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:16px}
+.value-card h4{margin-bottom:8px}
+.value-card p{color:var(--muted);font-size:.92rem}
+
+/* ---- 关于页：发展时间线 ---- */
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:#cfe3ec}
+.timeline-item{position:relative;padding:0 0 26px 22px}
+.timeline-item::before{content:'';position:absolute;left:-25px;top:6px;width:14px;height:14px;border-radius:50%;
+  background:var(--primary);border:3px solid #fff;box-shadow:0 0 0 2px var(--primary)}
+.tl-year{font-weight:800;color:var(--primary);font-size:1.1rem}
+.tl-text{color:var(--muted);font-size:.95rem}
+
+/* ---- 服务页：四步流程卡 ---- */
+.step-card{background:#fff;border-radius:var(--radius);padding:32px 24px;box-shadow:var(--shadow);text-align:center;transition:.3s}
+.step-card:hover{transform:translateY(-6px)}
+.step-card i{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));
+  color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:14px}
+.step-card h4{font-size:1.05rem;margin-bottom:6px}
+.step-card p{color:var(--muted);font-size:.88rem}
+/* 四张流程卡各自的主题配图（原图直出，不叠加柔光罩），
+   标题/描述加白色光晕保证在照片上可读 */
+.step-book{background:url('/images/step-book.jpg') center/cover no-repeat}
+.step-plan{background:url('/images/step-plan.jpg') center/cover no-repeat}
+.step-visit{background:url('/images/step-visit.jpg') center/cover no-repeat}
+.step-review{background:url('/images/step-review.jpg') center/cover no-repeat}
+.step-card h4,.step-card p{text-shadow:0 1px 8px rgba(255,255,255,.95),0 0 3px rgba(255,255,255,.85)}
+
+/* ---- 案例页：卡片去掉轮播样式，改为静态网格 ---- */
+.case-card{margin:0}
+.case-card img{margin-bottom:14px}

@@ -1,0 +1,32 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>净到家 - 首页 · 商务版</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<!-- 任务 A-4：首页第二套（商务版：左右分栏 Hero + 服务 + 数据 + 价格 + 评价） -->
+<body data-page="index" data-variant="2">
+  <div id="app-header"></div>
+  <main>
+    <section id="hero"></section>
+    <section id="service" class="section"><div class="container">
+      <div class="section-title reveal"><h6>热门服务</h6><h2>按需选择，明码标价</h2></div>
+      <div class="grid grid-3" id="serviceGrid"></div>
+    </div></section>
+    <section id="about" class="section section-alt"><div class="container about-wrap" id="aboutWrap"></div></section>
+    <section id="pricing" class="section"><div class="container">
+      <div class="section-title reveal"><h6>价格方案</h6><h2>选套餐更划算</h2></div>
+      <div class="grid grid-3" id="pricingGrid"></div>
+    </div></section>
+    <section id="testimonials" class="section section-alt"><div class="container">
+      <div class="section-title reveal"><h6>客户评价</h6><h2>真实好评</h2></div>
+      <div class="slider" id="tSlider"><div class="slider-track" id="tTrack"></div><div class="slider-nav" id="tNav"></div></div>
+    </div></section>
+  </main>
+  <div id="app-footer"></div>
+  <script type="module" src="js/index-2.js"></script>
+</body>
+</html>
