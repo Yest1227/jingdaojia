@@ -1,0 +1,10 @@
+{
+  "name": "jingdaojia",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node dusting-site/服务器入口.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
