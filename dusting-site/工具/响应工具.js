@@ -1,11 +1,12 @@
-/* ============================================================
+﻿/* ============================================================
  * 后端【HTTP 工具】工具/response.js
  * 职责：统一响应出口 + 请求体读取
  * ============================================================ */
 
-/** 发送任意内容（自动带 Content-Type 与 no-store 缓存头） */
-function send(res, code, body, type = 'application/json; charset=utf-8') {
-  res.writeHead(code, { 'Content-Type': type, 'Cache-Control': 'no-store' });
+/** 发送任意内容（自动带 Content-Type；extraHeaders 可覆盖缓存策略） */
+function send(res, code, body, type = 'application/json; charset=utf-8', extraHeaders = null) {
+  const headers = { 'Content-Type': type, 'Cache-Control': 'no-store', ...(extraHeaders || {}) };
+  res.writeHead(code, headers);
   res.end(body);
 }
 

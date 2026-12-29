@@ -41,7 +41,7 @@ async function renderAbout() {
 
   // 图文介绍
   $('#aboutWrap').innerHTML = `
-    <div class="about-img reveal"><img src="${esc(a.image)}" alt=""></div>
+    <div class="about-img reveal"><img loading="lazy" src="${esc(a.image)}" alt=""></div>
     <div class="about-content reveal">
       <h6>${esc(a.subtitle)}</h6><h2>${esc(a.title)}</h2><p>${esc(a.description)}</p>
       <div class="counters">
@@ -78,7 +78,7 @@ async function renderServices() {
   // 服务卡片（带价格，点击去报价页自动带服务类型）
   $('#serviceGrid').innerHTML = list.map(x => `
     <div class="svc reveal">
-      ${x.image ? `<img class="svc-img" src="${esc(x.image)}" alt="${esc(x.title)}">` : ''}
+      ${x.image ? `<img loading="lazy" class="svc-img" src="${esc(x.image)}" alt="${esc(x.title)}">` : ''}
       <div class="svc-icon"><i class="fa-solid fa-${esc(x.icon)}"></i></div>
       <h4>${esc(x.title)}</h4><p>${esc(x.desc)}</p>
       <div class="svc-foot"><span class="svc-price">${esc(x.price)}</span>
@@ -100,7 +100,7 @@ async function renderTeam() {
   const list = await apiGet('/api/team');
   $('#teamGrid').innerHTML = list.map(m => `
     <div class="member reveal">
-      <img src="${esc(m.photo)}" alt="${esc(m.name)}">
+      <img loading="lazy" src="${esc(m.photo)}" alt="${esc(m.name)}">
       <div class="body"><h4>${esc(m.name)}</h4><p>${esc(m.role)}</p></div>
     </div>`).join('');
 }
@@ -113,7 +113,7 @@ async function renderCases() {
 
   $('#caseGrid').innerHTML = list.map(t => `
     <div class="t-slide reveal case-card">
-      <img src="${esc(t.avatar)}" alt="${esc(t.name)}">
+      <img loading="lazy" src="${esc(t.avatar)}" alt="${esc(t.name)}">
       <p>"${esc(t.text)}"</p><h4>${esc(t.name)}</h4><span>${esc(t.role)}</span>
     </div>`).join('');
 

@@ -20,7 +20,7 @@ function renderHero(site) {
           <a class="btn btn-ghost" href="${esc(site.phoneHref)}"><i class="fas fa-phone"></i> ${esc(site.phone)}</a>
         </div>
       </div>
-      <div class="hero-v2-img reveal in"><img src="${esc(h.image)}" alt="主视觉"></div>
+      <div class="hero-v2-img reveal in"><img loading="lazy" src="${esc(h.image)}" alt="主视觉"></div>
     </div>`;
 }
 
@@ -36,7 +36,7 @@ function renderServices(list) {
 
 function renderAbout(a) {
   $('#aboutWrap').innerHTML = `
-    <div class="about-img reveal"><img src="${esc(a.image)}" alt=""></div>
+    <div class="about-img reveal"><img loading="lazy" src="${esc(a.image)}" alt=""></div>
     <div class="about-content reveal">
       <h6>${esc(a.subtitle)}</h6><h2>${esc(a.title)}</h2><p>${esc(a.description)}</p>
       <div class="counters">
@@ -63,7 +63,7 @@ function renderPricing(list) {
 let tIndex = 0;
 function renderTestimonials(list) {
   $('#tTrack').innerHTML = list.map(t => `
-    <div class="t-slide"><img src="${esc(t.avatar)}" alt="${esc(t.name)}">
+    <div class="t-slide"><img loading="lazy" src="${esc(t.avatar)}" alt="${esc(t.name)}">
       <p>"${esc(t.text)}"</p><h4>${esc(t.name)}</h4><span>${esc(t.role)}</span></div>`).join('');
   $('#tNav').innerHTML = list.map((_, i) =>
     `<span class="dot ${i === 0 ? 'active' : ''}" data-i="${i}"></span>`).join('');

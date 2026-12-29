@@ -32,7 +32,7 @@ function renderServices(list) {
 function renderCases(list) {
   $('#caseGrid').innerHTML = list.map(t => `
     <div class="t-slide reveal">
-      <img src="${esc(t.avatar)}" alt="${esc(t.name)}">
+      <img loading="lazy" src="${esc(t.avatar)}" alt="${esc(t.name)}">
       <p>"${esc(t.text)}"</p><h4>${esc(t.name)}</h4><span>${esc(t.role)}</span>
     </div>`).join('');
 }

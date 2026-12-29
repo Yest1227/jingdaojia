@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
  * 任务后端-1【页面路由】路由/static.js
  * 职责：把 URL 映射到对应 HTML 页面 / 静态资源 / 404
  *  - PAGE_MAP：友好路径 → HTML 文件（任务 A/B/C/D 各页面）
@@ -41,7 +41,10 @@ function serveFile(res, file, status = 200) {
   const full = path.normalize(path.join(PUBLIC_DIR, file));
   if (!full.startsWith(PUBLIC_DIR) || !fs.existsSync(full) || !fs.statSync(full).isFile()) return false;
   const ext = path.extname(full).toLowerCase();
-  send(res, status, fs.readFileSync(full), MIME[ext] || 'application/octet-stream');
+  // 静态资源（css/js/图片/字体）缓存 7 天；HTML 不缓存，保证更新即时可见
+  const CACHEABLE = { '.css': 1, '.js': 1, '.png': 1, '.jpg': 1, '.jpeg': 1, '.svg': 1, '.ico': 1, '.webp': 1, '.woff': 1, '.woff2': 1 };
+  const extra = CACHEABLE[ext] ? { 'Cache-Control': 'public, max-age=604800' } : null;
+  send(res, status, fs.readFileSync(full), MIME[ext] || 'application/octet-stream', extra);
   return true;
 }
 

@@ -46,7 +46,7 @@ async function renderBlog() {
   const list = await apiGet('/api/posts');
   $('#blogGrid').innerHTML = list.map((p, i) => `
     <article class="post reveal">
-      <a href="/blog-detail.html?id=${i}"><img src="${esc(p.image)}" alt=""></a>
+      <a href="/blog-detail.html?id=${i}"><img loading="lazy" src="${esc(p.image)}" alt=""></a>
       <div class="body">
         <div class="date"><i class="far fa-calendar"></i> ${esc(p.date)}</div>
         <h4><a href="/blog-detail.html?id=${i}">${esc(p.title)}</a></h4>
@@ -70,7 +70,7 @@ async function renderBlogDetail() {
     <article class="post-detail">
       <div class="date"><i class="far fa-calendar"></i> ${esc(post.date)}</div>
       <h1>${esc(post.title)}</h1>
-      <img src="${esc(post.image)}" alt="">
+      <img loading="lazy" src="${esc(post.image)}" alt="">
       <!-- 正文：渲染 数据/博客.js 的 content 段落数组，逐段输出 -->
       ${(Array.isArray(post.content) && post.content.length)
         ? post.content.map(par => `<p>${esc(par)}</p>`).join('')
