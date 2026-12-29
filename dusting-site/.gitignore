@@ -1,0 +1,4 @@
+# 不提交运行产生的数据文件
+node_modules/
+数据/*.json
+*.log
