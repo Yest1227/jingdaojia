@@ -14,6 +14,17 @@ module.exports = {
   address: '广东省深圳市南山区科技园南路 88 号',
   hours: '全年无休 · 24 小时服务',
   wechatId: 'jingdaojia88',
+
+  /* —— 公司信息（联系我们页「公司信息」区使用，上线时同样只改这里）—— */
+  legalName: '深圳市净到家家政服务有限公司',                        // 营业执照全称
+  founded: '2014 年',                                             // 与「关于我们」文案保持一致
+  coverage: '深圳全市（南山 / 福田 / 罗湖 / 宝安 / 龙岗 / 龙华 / 光明 / 坪山），周边城市可协商上门',
+  qualifications: [                                               // 资质与服务保障
+    { icon: 'fa-solid fa-id-badge',    title: '持证上岗', desc: '150+ 技师实名认证，岗前培训考核合格方可接单' },
+    { icon: 'fa-solid fa-file-shield', title: '证照齐全', desc: '正规注册公司，家政服务业资质认证企业' },
+    { icon: 'fa-solid fa-umbrella',    title: '保险保障', desc: '公众责任险全额承保，服务过程全程可追溯' },
+    { icon: 'fa-solid fa-rotate-left', title: '售后无忧', desc: '明码标价无隐形消费，不满意 48 小时内免费返工' },
+  ],
   wechatQr: '/img/qr-wechat?label=微信扫码添加',                  // 上线时换成真实二维码图片
   socials: [
     { name: 'QQ',   icon: 'fa-brands fa-qq',     url: 'https://wpa.qq.com/msgrd?v=3&uin=88888888&site=qq&menu=yes', tip: 'QQ 联系我们' },

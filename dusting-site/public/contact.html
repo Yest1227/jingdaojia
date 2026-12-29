@@ -7,18 +7,21 @@
   <link rel="stylesheet" href="css/common.css">
   <link rel="stylesheet" href="css/group-d.css">
 </head>
-<!-- 任务 D-1：联系我们页（四张联系卡+完整预约表单+微信二维码区） -->
+<!-- 任务 D-1：联系我们页（四张联系卡+公司信息区+微信二维码区；在线预约/报价请用 /quote 报价页） -->
 <body data-page="contact">
   <div id="app-header"></div>
   <main>
     <section class="page-hero page-hero-img-contact"><div class="container">
       <h1>联系我们</h1><p>电话 / 邮箱 / 微信任选，最快当天上门</p>
     </div></section>
-    <section class="section"><div class="container contact-grid">
+    <section class="section"><div class="container contact-full">
       <div class="info-cards" id="infoCards"></div>
-      <div id="formBox"></div>
     </div></section>
-    <section class="section section-alt"><div class="container wechat-strip" id="wechatStrip"></div></section>
+    <section class="section section-alt"><div class="container">
+      <div class="section-title"><h6>公司信息</h6><h2>认识净到家</h2><p>正规注册的家政服务企业，资质、规模与口碑都在这里</p></div>
+      <div class="company-grid" id="companyBox"></div>
+    </div></section>
+    <section class="section"><div class="container wechat-strip" id="wechatStrip"></div></section>
   </main>
   <div id="app-footer"></div>
   <script type="module" src="js/d-pages.js"></script>

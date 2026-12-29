@@ -1,14 +1,17 @@
 ﻿/* ============================================================
  * 任务 D-4【表单交互】js/form.js
- * 职责：contact.html 与 quote.html 共用的表单引擎
+ * 职责：quote.html（报价页）的表单引擎（联系页已移除表单，不再引用本文件）
  *  - quoteFormBuilder(opts)   生成表单 HTML（字段可配置）
  *  - bindQuoteForm(id, site)  绑定校验 + 提交逻辑
  *  校验规则：姓名必填、手机号 11 位、邮箱格式（选填）、日期不可选过去
  *  提交：POST /api/contact → toast 反馈 → 成功后重置
+ *  报价页（full 模式）额外接入免费报价计算器 js/quote-calculator.js：
+ *  点“计算预估报价”出明细卡片，预估价随表单一并提交给后端（存 extra）
  * ============================================================ */
-import { $, esc, apiPost, apiGet, toast } from './utils.js';
+import { $, esc, apiGet, apiPost, toast } from './utils.js';
 import { mountHeader } from './common/header.js';
 import { mountFooter } from './common/footer.js';
+import { bindQuoteCalculator } from './quote-calculator.js';
 
 /* ---------- 服务/时间段等下拉选项（与后端服务数据保持一致） ---------- */
 const SERVICE_OPTIONS = ['日常保洁','深度清洁','玻璃清洁','家电清洗','除螨除菌','开荒保洁'];
@@ -19,6 +22,7 @@ const TIME_OPTIONS = ['08:00 - 10:00','10:00 - 12:00','14:00 - 16:00','16:00 - 1
  * @param {object} site   站点数据（服务列表来源）
  * @param {boolean} full  true=报价页完整版（面积/房间/频率）；false=联系页简版
  */
+/** 生成表单 HTML（导出供复用；full=true 报价页完整版，false 简版） */
 export function quoteFormBuilder(site, full) {
   const today = new Date();
   today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
@@ -59,7 +63,17 @@ export function quoteFormBuilder(site, full) {
       ${rowFull}
       <label>补充说明</label>
       <textarea name="message" rows="3" placeholder="特殊情况、清洁重点等（选填）"></textarea>
-      <button class="btn btn-primary" type="submit">提交${full ? '获取报价' : '预约'}</button>
+      ${full ? `
+      <div class="quote-actions">
+        <button class="btn btn-outline" type="button" id="calcQuoteBtn">
+          <i class="fa-solid fa-calculator"></i> 计算预估报价
+        </button>
+        <button class="btn btn-primary" type="submit">
+          <i class="fa-solid fa-paper-plane"></i> 立即预约
+        </button>
+      </div>
+      <div id="quoteResult" class="quote-result" hidden></div>` : `
+      <button class="btn btn-primary" type="submit">提交预约</button>`}
     </form>`;
 }
 
@@ -69,30 +83,27 @@ const isPhone = v => /^1[3-9]\d{9}$/.test(String(v).replace(/[\s-]/g, ''));
 /** 校验邮箱（选填字段，空值直接通过） */
 const isEmail = v => !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 
-/* ---------- 预估报价：根据服务/面积/房间/频率估算，提交成功后弹窗展示 ---------- */
-function parseBasePrice(svcList, title, area) {
-  const svc = (svcList || []).find(s => s.title === title);
-  const m = svc && /¥\s*(\d+)\s*\/(小时|平米|台|次|月)/.exec(svc.price || '');
-  if (!m) return 99;
-  const n = Number(m[1]);
-  if (m[2] === '小时') return n * 4;                 // 默认按 4 小时估算
-  if (m[2] === '平米') return n * Math.max(area || 60, 30);
-  if (m[2] === '台') return n * 2;                   // 默认按 2 台估算
-  return n;
-}
-
+/* ---------- 预估报价弹窗：提交成功后弹出（预估价优先用计算器结果，其次按规则估算） ---------- */
 function computeEstimate(data, svcList) {
   const area = Number(data.area) || 0;
-  let price = parseBasePrice(svcList, data.service, area);
   const svc = (svcList || []).find(s => s.title === data.service);
-  const perSqm = svc && /平米/.test(svc.price || '');
-  if (!perSqm) {                                     // 平米计价已含面积，不再乘系数
+  const m = svc && /¥\s*(\d+)\s*\/(小时|平米|台|次|月)/.exec(svc.price || '');
+  let price = 99;
+  if (m) {
+    const n = Number(m[1]);
+    if (m[2] === '小时') price = n * 4;
+    else if (m[2] === '平米') price = n * Math.max(area || 60, 30);
+    else if (m[2] === '台') price = n * 2;
+    else price = n;
+  }
+  const perSqm = m && m[2] === '平米';
+  if (!perSqm) {
     const roomFactor = { '1 室': 1, '2 室': 1.1, '3 室': 1.25, '4 室及以上': 1.5 }[data.rooms] || 1;
     const areaFactor = area > 120 ? 1.5 : area > 80 ? 1.25 : 1;
     price *= Math.max(areaFactor, roomFactor);
   }
-  if (data.freq === '每周固定') price *= 0.85;        // 固定周洁 85 折
-  else if (data.freq === '每月固定') price *= 0.95;   // 固定月洁 95 折
+  if (data.freq === '每周固定') price *= 0.85;
+  else if (data.freq === '每月固定') price *= 0.95;
   return Math.round(price);
 }
 
@@ -127,7 +138,7 @@ function showQuoteModal(data, estimate) {
     if (e.key === 'Escape') { close(); document.removeEventListener('keydown', onEsc); }
   });
 }
-/** 绑定表单交互：前端校验 → POST → toast → 重置 */
+/** 绑定表单交互：前端校验 → POST → toast → 重置（导出供复用） */
 export function bindQuoteForm(site, full, svcList = []) {
   const f = $('#quoteForm');
   // 报价页支持 ?service=xxx 预选服务（首页服务卡/价格卡跳转过来）
@@ -135,6 +146,10 @@ export function bindQuoteForm(site, full, svcList = []) {
   if (preset && f.service) {
     [...f.service.options].some(o => { if (o.text === preset) { f.service.value = preset; return true; } });
   }
+
+  // 报价页：挂上免费报价计算器，记住最近一次预估价（提交时一并带给后端）
+  let lastEstimate = null;
+  if (full) bindQuoteCalculator(f, r => { lastEstimate = r ? r.total : null; });
 
   f.addEventListener('submit', async e => {
     e.preventDefault();
@@ -145,23 +160,25 @@ export function bindQuoteForm(site, full, svcList = []) {
     if (!isPhone(data.phone)) return toast('请填写正确的 11 位手机号', true);
     if (!isEmail(data.email)) return toast('邮箱格式不正确', true);
 
+    // 报价页：带上系统预估价，后端存进 extra，客服跟进时参考
+    if (full && lastEstimate != null) data.estimate = `预估 ¥${lastEstimate}`;
+
     const j = await apiPost('/api/contact', data);
     toast(j.message || j.error, !j.ok);
     if (j.ok) {
-      if (full) showQuoteModal(data, computeEstimate(data, svcList));
-      f.reset();
+      showQuoteModal(data, lastEstimate ?? computeEstimate(data, svcList));
+      f.reset(); lastEstimate = null; $('#quoteResult')?.setAttribute('hidden', '');
     }
   });
 }
 
-/* ---------- 入口：仅报价页自动执行（联系页由 d-pages.js 动态导入并自行渲染） ---------- */
+/* ---------- 入口：根据页面决定表单形态 ---------- */
 (async () => {
-  if (document.body.dataset.page !== 'quote') return;
   const site = await mountHeader();
   await mountFooter(site);
   const full = document.body.dataset.page === 'quote';   // quote 页=完整版
   $('#formBox').innerHTML = quoteFormBuilder(site, full);
-  // 服务下拉带上真实服务项（保留默认选项在第一位），并传给表单绑定用于估价
+  // 服务下拉带上真实服务项（保留默认选项在第一位），列表同时供估价兜底使用
   let svc = [];
   try {
     svc = await apiGet('/api/services');
